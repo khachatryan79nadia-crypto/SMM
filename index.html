@@ -1,1 +1,811 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMM Master Class — Սոցիալական եդիա Մարքեթինգ</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/armenian-sans@1.0.0/index.min.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --primary: #7c3aed;
+    --secondary: #ec4899;
+    --accent: #06b6d4;
+    --dark: #0f0a1e;
+    --card: rgba(255,255,255,0.06);
+    --border: rgba(255,255,255,0.12);
+    --text: #f5f3ff;
+    --muted: #a78bfa;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Armenian Sans', 'Segoe UI', system-ui, sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(124,58,237,0.35), transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(236,72,153,0.25), transparent 45%),
+      radial-gradient(circle at 50% 50%, rgba(6,182,212,0.15), transparent 50%);
+    z-index: -1;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    padding: 18px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    backdrop-filter: blur(20px);
+    background: rgba(15,10,30,0.7);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+  }
+  .logo {
+    font-size: 22px; font-weight: 800;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a {
+    color: var(--text); text-decoration: none; font-size: 15px;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--secondary); }
+  .btn {
+    padding: 12px 26px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border: none; border-radius: 50px;
+    color: white; font-weight: 600; cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(236,72,153,0.4); }
+  .btn-ghost {
+    background: transparent; border: 1px solid var(--border);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    padding: 140px 40px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .hero-text .badge {
+    display: inline-block;
+    padding: 8px 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+  .hero-text h1 {
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+  .hero-text h1 span {
+    background: linear-gradient(135deg, #c084fc, #ec4899, #06b6d4);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-text p {
+    font-size: 18px;
+    color: #c4b5fd;
+    margin-bottom: 36px;
+    max-width: 520px;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .hero-img {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(124,58,237,0.4);
+    border: 1px solid var(--border);
+  }
+  .hero-img img { width: 100%; display: block; }
+
+  /* STATS */
+  .stats {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .stat-card {
+    padding: 30px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    text-align: center;
+    transition: transform 0.3s;
+  }
+  .stat-card:hover { transform: translateY(-6px); border-color: var(--secondary); }
+  .stat-num {
+    font-size: 40px; font-weight: 800;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .stat-label { color: var(--muted); font-size: 14px; margin-top: 6px; }
+
+  /* SECTIONS */
+  section { padding: 80px 40px; max-width: 1400px; margin: 0 auto; }
+  .section-title {
+    text-align: center;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800;
+    margin-bottom: 16px;
+  }
+  .section-sub {
+    text-align: center;
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 600px;
+    margin: 0 auto 60px;
+  }
+
+  /* CURRICULUM */
+  .curriculum {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .lesson-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    cursor: pointer;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+  .lesson-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .lesson-card:hover { transform: translateY(-6px); border-color: var(--secondary); }
+  .lesson-card:hover::before { transform: scaleX(1); }
+  .lesson-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 16px;
+    margin-bottom: 16px;
+  }
+  .lesson-card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .lesson-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .lesson-topics {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .topic-tag {
+    font-size: 11px;
+    padding: 4px 10px;
+    background: rgba(124,58,237,0.2);
+    border-radius: 20px;
+    color: #c4b5fd;
+  }
+
+  /* FEATURES */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+  .feature {
+    padding: 32px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    transition: all 0.3s;
+  }
+  .feature:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .feature-icon {
+    font-size: 36px;
+    margin-bottom: 16px;
+  }
+  .feature h3 { font-size: 20px; margin-bottom: 10px; }
+  .feature p { color: var(--muted); font-size: 15px; }
+
+  /* INSTRUCTOR */
+  .instructor {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 50px;
+    align-items: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 50px;
+  }
+  .instructor-img {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 120px;
+  }
+  .instructor-info h2 { font-size: 32px; margin-bottom: 12px; }
+  .instructor-info .role { color: var(--secondary); font-weight: 600; margin-bottom: 20px; }
+  .instructor-info p { color: #c4b5fd; margin-bottom: 16px; }
+  .instructor-stats {
+    display: flex; gap: 30px; margin-top: 24px;
+  }
+  .instructor-stats div strong {
+    display: block;
+    font-size: 28px;
+    color: var(--accent);
+  }
+  .instructor-stats div span { font-size: 13px; color: var(--muted); }
+
+  /* FAQ */
+  .faq-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .faq-item.active { border-color: var(--secondary); }
+  .faq-q {
+    padding: 22px 26px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 17px;
+  }
+  .faq-q .arrow {
+    transition: transform 0.3s;
+    font-size: 20px;
+    color: var(--secondary);
+  }
+  .faq-item.active .arrow { transform: rotate(180deg); }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s;
+    padding: 0 26px;
+    color: var(--muted);
+  }
+  .faq-item.active .faq-a {
+    max-height: 200px;
+    padding: 0 26px 22px;
+  }
+
+  /* CTA */
+  .cta {
+    text-align: center;
+    padding: 80px 40px;
+    background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(236,72,153,0.2));
+    border-radius: 30px;
+    border: 1px solid var(--border);
+    margin: 40px;
+  }
+  .cta h2 { font-size: clamp(28px, 4vw, 44px); margin-bottom: 20px; }
+  .cta p { color: var(--muted); font-size: 18px; margin-bottom: 32px; }
+
+  /* FOOTER */
+  footer {
+    padding: 40px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(10px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 20px;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: #1a1330;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 40px;
+    max-width: 600px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+    animation: modalIn 0.4s;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .modal-close {
+    position: absolute;
+    top: 20px; right: 20px;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: white;
+    cursor: pointer;
+    font-size: 18px;
+  }
+  .modal h2 {
+    font-size: 26px;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .modal .lesson-label { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+  .modal-content p { margin-bottom: 16px; color: #d8b4fe; }
+  .modal-content ul { margin: 16px 0; padding-left: 24px; }
+  .modal-content ul li { margin-bottom: 8px; color: #c4b5fd; }
+
+  /* MOBILE */
+  @media (max-width: 900px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 120px 20px 40px; }
+    .stats { grid-template-columns: repeat(2, 1fr); padding: 0 20px 40px; }
+    section { padding: 60px 20px; }
+    .instructor { grid-template-columns: 1fr; padding: 30px; }
+    .cta { margin: 20px; padding: 50px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">SMM Academy</div>
+  <div class="nav-links">
+    <a href="#curriculum">Դասեր</a>
+    <a href="#features">Առավելություններ</a>
+    <a href="#instructor">Դասախոս</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <a href="#cta" class="btn">րանցվել</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <span class="badge">🎓 16 դաս • Հայերեն • Online</span>
+    <h1>Դարձիր <span>SMM մասնագետ</span> զրոյից</h1>
+    <p>Լիարժեք կրթական ծրագիր՝ սոցիալական մեդիա մարքեթինգի, content-ի, գովազդի և արհեստական բանականության մասին։ Գործնական գիտելիքներ, որոնք կգնեն քեզ կառուցել բրենդ և վաճառել առցանց։</p>
+    <div class="hero-actions">
+      <a href="#curriculum" class="btn">Սկսել ուսումը</a>
+      <a href="#features" class="btn btn-ghost">Իմանալ ավելին</a>
+    </div>
+  </div>
+  <div class="hero-img">
+    <img src="https://image.qwenlm.ai/public_source/e163010b-a6b1-4463-8169-baf29f50e83b/171158912-f23a-4de4-9593-744cacae441b.png" alt="SMM Education">
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat-card">
+    <div class="stat-num">16</div>
+    <div class="stat-label">Դաս</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">40+</div>
+    <div class="stat-label">Ժամ բովանդակություն</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num"></div>
+    <div class="stat-label">Հասանելիություն</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">✓</div>
+    <div class="stat-label">Վկայական</div>
+  </div>
+</div>
+
+<section id="curriculum">
+  <h2 class="section-title">Դասընթացի րագիր</h2>
+  <p class="section-sub">16 մոդուլ՝ կառուցված քայլ առ քայլ՝ հիմունքներից մինչև առաջադեմ ռազմավարություններ</p>
+  <div class="curriculum" id="curriculumGrid"></div>
+</section>
+
+<section id="features">
+  <h2 class="section-title">Ինչու՞ այս դասընթացը</h2>
+  <p class="section-sub">Ամեն ինչ, ինչ անհրաժեշտ է քեզ դառնալու սկական մասնագետ</p>
+  <div class="features">
+    <div class="feature">
+      <div class="feature-icon">🎯</div>
+      <h3>Գործնական մոտեցում</h3>
+      <p>Յուրաքանչյուր դաս ուղեկցվում է իրական դեպքերով, խնդիրներով և առաջադրանքներով</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon"></div>
+      <h3>AI նտեգրում</h3>
+      <p>Սովորիր օգտագործել արհեստական բանականությունը՝ քո աշխատանքն արագացնելու համար</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">📱</div>
+      <h3>Վերջին միտումներ</h3>
+      <p>Թարմացված բովանդակություն՝ համապատասխան 2026 վականի ալգորիթմներին</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🏆</div>
+      <h3>Վկայական</h3>
+      <p>Դասընթացն ավարտելուց հետո ստանում ես հավաստագիր աշխատանքի համար</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">💬</div>
+      <h3>Համայնք</h3>
+      <p>Միացիր SMM մասնագետների համայնքին՝ փորձ փոխանակելու և աճելու համար</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🎥</div>
+      <h3>Տեսադասեր</h3>
+      <p>HD որակի տեսանյութեր՝ հասանելի ցանկացած ժամանակ և ցանկացած սարքից</p>
+    </div>
+  </div>
+</section>
+
+<section id="instructor">
+  <h2 class="section-title">Քո դասախոսը</h2>
+  <p class="section-sub">Փորձառու մասնագետ, ով կկիսվի քեզ հետ իր գիտելիքներով</p>
+  <div class="instructor">
+    <div class="instructor-img">👩‍</div>
+    <div class="instructor-info">
+      <h2>SMM Expert</h2>
+      <div class="role">Digital Marketing Strategist • 8+ տարի փորձ</div>
+      <p>Աշխատել է 50+ բրենդների հետ՝ տարբեր ոլորտներից։ Օգնել է ընկերություններին աճեցնել իրենց առցանց ներկայությունը և վաճառքները։</p>
+      <p>Մասնագիտացած է Instagram, Facebook, TikTok մարքեթինգում, content strategy-ում և AI-powered marketing-ում։</p>
+      <div class="instructor-stats">
+        <div><strong>50+</strong><span>Բրենդ</span></div>
+        <div><strong>8</strong><span>Տարի փորձ</span></div>
+        <div><strong>2000+</strong><span>Ուսանող</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2 class="section-title">Հաախ տրվող հարցեր</h2>
+  <p class="section-sub">Եթե ունես այլ հարց, գրիր մեզ</p>
+  <div style="max-width: 700px; margin: 0 auto;">
+    <div class="faq-item">
+      <div class="faq-q">Դասընթացը նախատեսված է սկսնակների՞ համար <span class="arrow">▼</span></div>
+      <div class="faq-a">Այո, դասընթացը նախատեսված է բոլոր մակարդակների համար։ Մենք սկսում ենք հիմունքներից և աստիճանաբար անցնում ենք առաջադեմ թեմաներին։</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Որքա՞ն ժամանակ կտևի դասընթացը <span class="arrow">▼</span></div>
+      <div class="faq-a">Դասընթացը բաղկացած է 16 դասից, յուրաքանչյուրը՝ մոտ 2-3 ժամ։ Ընդհանուր առմամբ՝ 40+ ժամ բովանդակություն։</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">ստանա՞մ արդյոք վկայական <span class="arrow">▼</span></div>
+      <div class="faq-a">Այո, դասընթացը հաջողությամբ ավարտելու դեպքում դու կստանաս հավաստագիր, որը կարող ես օգտագործել աշխատանքի դիմելիս։</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">նչպե՞ս կարող եմ հասանելիություն ստանալ <span class="arrow">▼</span></div>
+      <div class="faq-a">Գրանցվելուց հետո դու կստանաս մուտք դեպի մեր առցանց պլատֆորմ, որտեղ կարող ես դիտել բոլոր դասերը ցանկացած ամանակ։</div>
+    </div>
+  </div>
+</section>
+
+<div class="cta" id="cta">
+  <h2>Պատրա՞ստ ես սկսել</h2>
+  <p>Միացիր հազարավոր ուսանողների, ովքեր արդեն կառուցում են իրենց կարիերան SMM-ում</p>
+  <a href="#" class="btn" onclick="alert('նորհակալություն հետաքրքրվելու համար! Շուտով կկապվենք քեզ հետ։'); return false;">Գրանցվել հիմա</a>
+</div>
+
+<footer>
+  <p>© 2026 SMM Academy. Բոլոր իրավունքները պահպանված են։</p>
+</footer>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+const lessons = [
+  {
+    num: 1,
+    title: "Ծանոթություն. Ի՞նչ է SMM-ը",
+    desc: "SMM-ի հիմունքները, պատմությունը և նշանակությունը ժամանակակից բիզնեսում",
+    topics: ["SMM սահմանում", "Պատմություն", "արևորություն"],
+    content: `<p>Social Media Marketing-ը (SMM) սոցիալական ցանցերի միջոցով ապրանքների և ծառայությունների առաջխաղացումն է։ Այս դասում կծանոթանաս՝</p>
+    <ul>
+      <li>SMM-ի հիմնական հասկացություններին</li>
+      <li>Ինչու է SMM-ը կարևոր ժամանակակից բիզնեսի համար</li>
+      <li>SMM-ի էվոլյուցիան տարիների ընթացքում</li>
+      <li>Հիմնական պլատֆորմների ակնարկ</li>
+    </ul>
+    <p>Այս դասը կտա քեզ ամուր հիմք՝ հետագա ուսուցման համար։</p>`
+  },
+  {
+    num: 2,
+    title: "Content Marketing",
+    desc: "ովանդակության մարքեթինգի հիմունքներ և ռազմավարություններ",
+    topics: ["Բովանդակություն", "Պլանավորում", "Storytelling"],
+    content: `<p>Content marketing-ը հաճախորդների գրավելու և պահելու արվեստն է։ Կսովորես՝</p>
+    <ul>
+      <li>նչ է content marketing-ը և ինչու է այն կարևոր</li>
+      <li>ովանդակության տեսակները (տեքստ, վիդեո, ինֆոգրաֆիկա)</li>
+      <li>Content calendar-ի ստեղծում</li>
+      <li>Storytelling-ի ուը մարքեթինգում</li>
+    </ul>`
+  },
+  {
+    num: 3,
+    title: "Copywriting",
+    desc: "աճառող տեքստերի ստեղծման արվեստը",
+    topics: ["Գրելու հմտություն", "CTA", "Վերնագրեր"],
+    content: `<p>Copywriting-ը վաճառող տեքստերի ստեղծման արվեստն է։ Կսովորես՝</p>
+    <ul>
+      <li>Գրավիչ վերնագրերի ստեղծում</li>
+      <li>AIDA բանաձևը և այլ copywriting frameworks</li>
+      <li>Call-to-action (CTA) տեքստեր</li>
+      <li>արբեր պլատֆորմների համար տեքստերի գրում</li>
+    </ul>`
+  },
+  {
+    num: 4,
+    title: "Վաճառքի ձագար, Trigger-ներ",
+    desc: "Հաճախորդի անապարհը և հոգեբանական trigger-ներ",
+    topics: ["Ձագար", "Trigger", "Conversion"],
+    content: `<p>աճառքի ձագարը (Sales Funnel) հաճախորդի ճանապարհն է՝ ծանոթությունից մինչև գնում։ Կսովորես</p>
+    <ul>
+      <li>Ձագարի փուլերը (TOFU, MOFU, BOFU)</li>
+      <li>Հոգեբանական trigger-ներ ( scarcity, social proof, urgency)</li>
+      <li>Conversion rate-ի բարրացում</li>
+      <li>Գործնական օրինակներ</li>
+    </ul>`
+  },
+  {
+    num: 5,
+    title: "Facebook",
+    desc: "Facebook-ի մարքեթինգի լիարժեք ուղեցույց",
+    topics: ["Facebook Page", "Groups", "Ads"],
+    content: `<p>Facebook-ը դեռևս մնում է աշխարհի ամենամեծ սոցիալական ցանցերից մեկը։ Կսովորես՝</p>
+    <ul>
+      <li>Facebook Business Page-ի ստեղծում և օպտիմալացում</li>
+      <li>Facebook Groups-ի օգտագործում մարքեթինգի համար</li>
+      <li>Facebook Ads Manager-ի հիմունքներ</li>
+      <li>Օրգանիկ և վճարովի ռազմավարություններ</li>
+    </ul>`
+  },
+  {
+    num: 6,
+    title: "Instagram",
+    desc: "Instagram-ի մարքեթինգի ամբողջական ուղեցույց",
+    topics: ["Reels", "Stories", "Feed"],
+    content: `<p>Instagram-ը վիզուալ մարքեթինգի առաջատար պլատֆորմն է։ սովորես՝</p>
+    <ul>
+      <li>Instagram-ի ալգորիթմի աշխատանքը</li>
+      <li>Reels, Stories, Posts-ի օպտիմալ օգտագործում</li>
+      <li>Hashtag-ների ռազմավարություն</li>
+      <li>Engagement-ի բարձրացման մեթոդներ</li>
+    </ul>`
+  },
+  {
+    num: 7,
+    title: "Buyer Persona",
+    desc: "Իդեալական հաճախորդի պորտրետի ստեղծում",
+    topics: ["Persona", "Հետազոտություն", "Segmentation"],
+    content: `<p>Buyer persona-ն քո դեալական հաճախորդի մանրամասն պորտրետն է։ Կսովորես՝</p>
+    <ul>
+      <li>նչ է buyer persona-ն և ինչու է այն կարևոր</li>
+      <li>Հետազոտության մեթոդներ</li>
+      <li>Persona-ի ստեղծման քայլեր</li>
+      <li>նչպես օգտագործել persona-ն մարքեթինգում</li>
+    </ul>`
+  },
+  {
+    num: 8,
+    title: "Ռազմավարություն",
+    desc: "SMM ազմավարության մշակում և իրականացում",
+    topics: ["Strategy", "Goals", "KPI"],
+    content: `<p>Հաջող SMM-ը սկսվում է հստակ ռազմավարությունից։ Կսովորես՝</p>
+    <ul>
+      <li>SMART նպատակների սահմանում</li>
+      <li>Մրցակիցների վերլուծություն</li>
+      <li>Content strategy-ի մշակում</li>
+      <li>KPI-ների նտրություն և չափում</li>
+    </ul>`
+  },
+  {
+    num: 9,
+    title: "Վիզուալ, Գույների հոգեբանություն",
+    desc: "Դիզայնի և գույների ազդեցությունը հաճախորդների վրա",
+    topics: ["Դիզայն", "Գույներ", "Հոգեբանություն"],
+    content: `<p>Վիզուալ բովանդակությունը SMM-ի հիմքն է։ սովորես՝</p>
+    <ul>
+      <li>Գույների հոգեբանությունը մարքեթինգում</li>
+      <li>Վիզուալ կոնտենտի ստեղծման սկզբունքներ</li>
+      <li>Canva և այլ գործիքների օգտագործում</li>
+      <li>Բրենդի վիզուալ ինքնության ստեղծում</li>
+    </ul>`
+  },
+  {
+    num: 10,
+    title: "Ինֆլյուենսեր մարքեթինգ, Անձի բրենդ",
+    desc: "Ինֆլյուենսերների հետ համագործակցություն և անձնական բրենդ",
+    topics: ["Influencers", "Personal Brand", "Collaboration"],
+    content: `<p>Ինֆլյուենսեր մարքեթինգը և անձնական բրենդը ժամանակակից մարքեթինգի կարևոր մասերն են։ Կսովորես՝</p>
+    <ul>
+      <li>Ինլյուենսերների տեսակները</li>
+      <li>Համագործակցության ձևերը</li>
+      <li>Անձնական բրենդի կառուցում</li>
+      <li>Ինչպես դառնալ ճանաչված մասնագետ</li>
+    </ul>`
+  },
+  {
+    num: 11,
+    title: "Դու որպես բրենդ (Master Class)",
+    desc: "Անձնական բրենդի կառուցման խորացված դաս",
+    topics: ["Master Class", "Branding", "Positioning"],
+    content: `<p>Այս master class-ում կսովորես՝</p>
+    <ul>
+      <li>Ինչպես դիրքավորել քեզ որպես բրենդ</li>
+      <li>Քո unique value proposition-ի որոշում</li>
+      <li>Օնլայն ներկայության կառուցում</li>
+      <li>Մոնետիզացիայի մեթոդներ</li>
+    </ul>
+    <p>Գործնական վարժություններ և իրական դեպքեր։</p>`
+  },
+  {
+    num: 12,
+    title: "ովազդ (Մաս 1)",
+    desc: "Թվային գովազդի հիմունքներ և պլատֆորմներ",
+    topics: ["Ads Basics", "Targeting", "Budget"],
+    content: `<p>Գովազդը SMM-ի ամենահզոր գործիքներից է։ սովորես՝</p>
+    <ul>
+      <li>Թվային գովազդի տեսակները</li>
+      <li>Target audience-ի ընտրություն</li>
+      <li>Բյուջեի պլանավորում</li>
+      <li>Ad copy-ի և creative-ի ստեղծում</li>
+    </ul>`
+  },
+  {
+    num: 13,
+    title: "Գովազդ (Մաս 2)",
+    desc: "Առաջադեմ գովազդային ռազմավարություններ և օպտիմալացում",
+    topics: ["Retargeting", "A/B Testing", "Analytics"],
+    content: `<p>որանանք գովազդի առաջադեմ տեխնիկաներում</p>
+    <ul>
+      <li>Retargeting և remarketing</li>
+      <li>A/B testing-ի մեթոդներ</li>
+      <li>Արդյունավետության վերլուծություն</li>
+      <li>ROAS-ի և ROI-ի օպտիմալացում</li>
+    </ul>`
+  },
+  {
+    num: 14,
+    title: "Արհեստական Բանականություն",
+    desc: "AI-ի օգտագործումը SMM-ում և content ստեղծման մեջ",
+    topics: ["AI Tools", "ChatGPT", "Automation"],
+    content: `<p>AI-ը փոխում է մարքեթինգի աշխարհը։ սովորես՝</p>
+    <ul>
+      <li>AI գործիքներ մարքեթինգի համար</li>
+      <li>ChatGPT-ի գտագործում content ստեղծման համար</li>
+      <li>Ավտոմատացման հնարավորություններ</li>
+      <li>AI-ով analytics և insights</li>
+    </ul>`
+  },
+  {
+    num: 15,
+    title: "Reelamking (Մաս 1)",
+    desc: "Reels-ի ստեղծման և առաջխաղացման հիմունքներ",
+    topics: ["Reels", "Video", "Engagement"],
+    content: `<p>Reels-ը Instagram-ի և TikTok-ի ամենաարագ աճող ձևաչան է։ Կսովորես</p>
+    <ul>
+      <li>Reels-ի ալգորիթմի առաննահատկությունները</li>
+      <li>Վիրալային Reels-ի ստեղծում</li>
+      <li>Վիդեո մոնտաժի հիմունքներ</li>
+      <li>Hook, story, CTA կառուցվածք</li>
+    </ul>`
+  },
+  {
+    num: 16,
+    title: "Reelamking (Մաս 2)",
+    desc: "Առաջադեմ Reels ռազմավարություններ և մոնետիզացիա",
+    topics: ["Strategy", "Monetization", "Growth"],
+    content: `<p>Խորացնենք Reels-ի ռազմավարությունը՝</p>
+    <ul>
+      <li>Content pillars-ի ստեղծում Reels-ի համար</li>
+      <li>Հաճախականություն և ամանակացույց</li>
+      <li>Մոնետիզացիայի մեթոդներ</li>
+      <li>Analytics և օպտիմալացում</li>
+    </ul>
+    <p>Վերջին դասում կամփոփենք ամբողջ դասընթացը և կքննարկենք հաջորդ քայլերը։</p>`
+  }
+];
+
+const grid = document.getElementById('curriculumGrid');
+lessons.forEach(l => {
+  const card = document.createElement('div');
+  card.className = 'lesson-card';
+  card.onclick = () => openModal(l);
+  card.innerHTML = `
+    <div class="lesson-num">${l.num}</div>
+    <h3>${l.title}</h3>
+    <p>${l.desc}</p>
+    <div class="lesson-topics">
+      ${l.topics.map(t => `<span class="topic-tag">${t}</span>`).join('')}
+    </div>
+  `;
+  grid.appendChild(card);
+});
+
+function openModal(l) {
+  document.getElementById('modalContent').innerHTML = `
+    <h2>${l.title}</h2>
+    <div class="lesson-label">Դաս ${l.num} • ${l.topics.join(' • ')}</div>
+    <div class="modal-content">${l.content}</div>
+  `;
+  document.getElementById('modal').classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('active');
+}
+
+document.getElementById('modal').addEventListener('click', e => {
+  if (e.target.id === 'modal') closeModal();
+});
+
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    document.querySelectorAll('.faq-item').forEach(i => {
+      if (i !== item) i.classList.remove('active');
+    });
+    item.classList.toggle('active');
+  });
+});
+</script>
+</body>
+</html>
 
